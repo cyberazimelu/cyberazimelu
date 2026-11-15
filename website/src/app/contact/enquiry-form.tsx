@@ -243,8 +243,7 @@ export function EnquiryForm({
 
       setState("success");
       setMessage(
-        result.message ??
-          "Your enquiry was accepted by our email service. Inbox delivery is not confirmed, so please email info@pmazimelutechnologies.com for an urgent enquiry."
+        "Thank you for contacting PM AZIMELU TECHNOLOGIES. Your enquiry has been submitted successfully. Our team will review it and get back to you. For urgent enquiries, please email info@pmazimelutechnologies.com."
       );
 
       form.reset();
@@ -533,6 +532,11 @@ export function EnquiryForm({
           className={`form-status form-status-${state}`}
           role={state === "error" ? "alert" : "status"}
         >
+          {state === "success" && (
+            <strong className="form-status-title">
+              ENQUIRY SUBMITTED SUCCESSFULLY
+            </strong>
+          )}
           {message}
         </p>
       </form>

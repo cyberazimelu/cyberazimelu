@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const footerLinks = [["Home", "/"], ["Services", "/services"], ["About", "/about"], ["Contact", "/contact"]] as const;
+const footerLinks = [["Home", "/"], ["About PMAT", "/about"], ["Our Services", "/services"], ["Contact", "/contact"]] as const;
 
 export function SiteFooter() {
   return (
