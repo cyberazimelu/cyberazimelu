@@ -3,43 +3,40 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Website and application development, cybersecurity services, and scoped PMAT Website Care & Security.",
+  description: "Website and application development, VAPT, web, network, API, cloud and infrastructure security, cybersecurity training, and website care.",
   alternates: { canonical: "/services" },
 };
 
-const serviceGroups = [
-  { id: "build", number: "01", label: "BUILD", title: "Digital products made for real work.", description: "From an effective website to a custom application, we shape digital solutions around your business needs.", services: ["Website development", "Application development", "UI/UX design", "Custom digital solutions"] },
-  { id: "secure", number: "02", label: "SECURE", title: "Understand exposure and strengthen protection.", description: "Authorized, scoped security work helps businesses understand risks across their digital environments.", services: ["Website security", "Vulnerability assessment and penetration testing (VAPT)", "Network security", "Infrastructure security", "Cybersecurity training"] },
-  { id: "care", number: "03", label: "PMAT WEBSITE CARE & SECURITY", title: "Ongoing website care, scoped to your needs.", description: "Website Care & Security can be scoped to include maintenance and checks appropriate for your site and its supporting systems.", services: ["Website maintenance and supported software updates", "Dependency vulnerability reviews", "Recurring security checks, scoped to the engagement", "Website availability and security monitoring where technically supported", "Maintenance reporting and recommendations"] },
+const groups = [
+  { id: "build", number: "01", name: "BUILD", intro: "Digital products built around your work.", description: "From a clear website to a custom application, we shape the digital experience around the people who use it and the needs it serves.", items: [
+    ["Website Development", "Purposeful business websites with clear information architecture, responsive layouts and maintainable foundations."],
+    ["Application Development", "Web applications planned and built around your workflows, users and project requirements."],
+    ["UI/UX Design", "User journeys, interface structure and visual design that make digital products easier to understand and use."],
+    ["Custom Digital Solutions", "Technology solutions scoped to a specific business need, with a considered path from idea to delivery."],
+  ] },
+  { id: "secure", number: "02", name: "SECURE", intro: "Understand exposure. Strengthen controls.", description: "Authorized, agreed security work to help identify weaknesses and improve the security of websites, applications and infrastructure.", items: [
+    ["Vulnerability Assessment and Penetration Testing (VAPT)", "A scoped assessment of agreed systems to identify and validate security weaknesses and communicate practical findings."],
+    ["Web & Web Application Security", "Security assessment of websites and web applications, including relevant application and access-control risks."],
+    ["Network Security", "Assessment of network exposure and access controls, with findings grounded in the agreed testing scope."],
+    ["API Security", "Review of API security risks such as access control, authentication and data handling within an authorized scope."],
+    ["Cloud Security", "Assessment of selected cloud security settings and exposure based on the environment and access agreed for the engagement."],
+    ["Infrastructure Security", "Security review and testing of infrastructure components and configurations within an agreed scope."],
+  ] },
+  { id: "protect", number: "03", name: "PROTECT", intro: "Build safer habits. Maintain what you build.", description: "Practical support that helps people and digital services keep security in view over time.", items: [
+    ["Cybersecurity Training", "Clear, practical training that helps participants understand cybersecurity concepts and apply safer practices."],
+    ["Website Care & Security", "Scoped website maintenance, supported software updates, dependency vulnerability reviews and recurring security checks where agreed."],
+  ] },
 ];
 
+function Arrow() { return <span aria-hidden="true">↗</span>; }
+
 export default function ServicesPage() {
-  return (
-    <main id="main-content" className="inner-page">
-      <section className="page-hero"><div className="container">
-        <p className="eyebrow"><span className="eyebrow-line" /> Services</p>
-        <h1>Build, secure, and care for your digital presence.</h1>
-        <p>Practical technology and security services for businesses at every stage of their digital work.</p>
-      </div></section>
-      <section className="section service-sections" aria-label="PMAT services">
-        <div className="container service-listing">{serviceGroups.map((group) => (
-          <article className="service-detail" id={group.id} key={group.id}>
-            <div className="service-detail-aside"><span>{group.number}</span><p>{group.label}</p></div>
-            <div className="service-detail-content">
-              <h2>{group.title}</h2><p>{group.description}</p>
-              <ul>{group.services.map((service) => <li key={service}>{service}</li>)}</ul>
-              {group.id === "care" && <p className="service-note">Monitoring and recurring checks depend on the website, available access, and agreed scope. We will confirm what is technically supported before an engagement begins.</p>}
-              <Link className="text-link" href={`/contact?service=${group.id}`}>Discuss this service <span aria-hidden="true">→</span></Link>
-            </div>
-          </article>
-        ))}</div>
-      </section>
-      <section className="final-cta section"><div className="container final-cta-inner">
-        <p className="eyebrow"><span className="eyebrow-line" /> Let&apos;s talk</p>
-        <h2>Start with the outcome<br /><span>you have in mind.</span></h2>
-        <p>We can discuss the right scope for your project or security need.</p>
-        <Link className="button button-primary" href="/contact">CONTACT PMAT <span aria-hidden="true">→</span></Link>
-      </div></section>
-    </main>
-  );
+  return <main id="main-content" className="inner-page">
+    <section className="page-hero"><div className="container"><p className="eyebrow"><span className="eyebrow-line" /> Services</p><h1>Technology services,<br /><span>with security in view.</span></h1><p>Websites and applications to build, cybersecurity work to understand and strengthen exposure, and practical protection for people and digital services.</p></div></section>
+    <section className="section service-sections" aria-label="PMAT services"><div className="container service-listing">{groups.map((group) => <section className="service-group" id={group.id} key={group.id} aria-labelledby={`${group.id}-title`}>
+      <div className="service-group-heading"><div className="service-index">{group.number}<span>{group.name}</span></div><div><p className="eyebrow">{group.name}</p><h2 id={`${group.id}-title`}>{group.intro}</h2><p>{group.description}</p></div></div>
+      <div className="service-card-grid">{group.items.map(([title, description], index) => <article className="service-card" key={title}><div className="service-card-top"><span className="service-card-number">{group.number}.{String(index + 1).padStart(2, "0")}</span><span className="service-card-icon" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span></div><h3>{title}</h3><p>{description}</p><Link className="card-link" href={`/contact?service=${group.id}`}>Learn more <Arrow /></Link></article>)}</div>
+    </section>)}</div></section>
+    <section className="final-cta section"><div className="container final-cta-inner"><p className="eyebrow"><span className="eyebrow-line" /> Scope a conversation</p><h2>Start with what you<br /><span>need to accomplish.</span></h2><p>We’ll discuss the context, goals and a suitable scope for the work.</p><Link className="button button-primary" href="/contact">CONTACT PMAT <Arrow /></Link></div></section>
+  </main>;
 }

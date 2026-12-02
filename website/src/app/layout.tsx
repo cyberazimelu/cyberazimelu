@@ -20,24 +20,36 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
     title: "PM AZIMELU TECHNOLOGIES | Digital Solutions & Cybersecurity",
-    description: "Build Digital. Secure Digital. Move Forward.",
+    description: "PM AZIMELU TECHNOLOGIES develops websites and applications and helps businesses assess and strengthen the security of their digital environments.",
     url: "/",
     siteName: "PM AZIMELU TECHNOLOGIES",
     type: "website",
     locale: "en_US",
+    images: [{ url: "/images/home-hero-poster.jpg", width: 1600, height: 900, alt: "PM AZIMELU TECHNOLOGIES — digital development and cybersecurity" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "PM AZIMELU TECHNOLOGIES | Digital Solutions & Cybersecurity",
-    description: "Build Digital. Secure Digital. Move Forward.",
+    description: "PM AZIMELU TECHNOLOGIES develops websites and applications and helps businesses assess and strengthen the security of their digital environments.",
+    images: ["/images/home-hero-poster.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "PM AZIMELU TECHNOLOGIES",
+    url: SITE_URL,
+    email: "info@pmazimelutechnologies.com",
+    description: "Digital development and cybersecurity services for businesses.",
+    founder: { "@type": "Person", name: "Peter Majesty Azimelu" },
+  };
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <SiteHeader />{children}<SiteFooter />
       </body>
