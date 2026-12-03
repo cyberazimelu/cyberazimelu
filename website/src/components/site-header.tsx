@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MobileMenu } from "@/components/mobile-menu";
 import { OptimizedImage } from "@/components/optimized-image";
 
-const navigation = [["Home", "/"], ["What PMAT Does", "/what-pmat-does"], ["Services", "/services"], ["About", "/about"], ["Contact", "/contact"]] as const;
+const navigation = [["Home", "/"], ["Services", "/services"], ["About", "/about"], ["Contact", "/contact"]] as const;
 
 function NavigationLinks() {
   return <nav className="desktop-nav-links" aria-label="Primary navigation">{navigation.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}</nav>;

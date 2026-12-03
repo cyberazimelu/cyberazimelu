@@ -15,7 +15,7 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media" aria-hidden="true">
           <div className="hero-poster" />
-          <video className="hero-video" data-hero-video poster="/images/home-hero-poster.jpg" muted autoPlay loop playsInline preload="none" />
+          <video className="hero-video" data-hero-video poster="/images/home-hero-poster.jpg" muted loop playsInline preload="metadata" />
           <div className="hero-overlay" />
         </div>
         <HeroVideo />
@@ -35,7 +35,7 @@ export default function Home() {
       <section className="section intro-section" id="introduction" aria-labelledby="intro-title">
         <div className="container intro-layout">
           <div><p className="eyebrow"><span className="eyebrow-line" /> One technology partner</p><h2 id="intro-title">Development and cybersecurity, considered together.</h2></div>
-          <div className="intro-copy"><p>From the first design decisions to the systems that support a live product, PMAT brings practical technology development and cybersecurity into the same conversation.</p><Link className="text-link" href="/what-pmat-does">What PMAT does <span aria-hidden="true">↗</span></Link></div>
+          <div className="intro-copy"><p>From the first design decisions to the systems that support a live product, PMAT brings practical technology development and cybersecurity into the same conversation.</p><Link className="text-link" href="/services">Explore our services <span aria-hidden="true">↗</span></Link></div>
         </div>
       </section>
 

@@ -1,0 +1,5 @@
+Contact: mailto:security@pmazimelutechnologies.com
+Expires: 2027-12-03T23:59:59.000Z
+Canonical: https://pmazimelutechnologies.com/.well-known/security.txt
+Preferred-Languages: en
+Policy: https://pmazimelutechnologies.com/security
