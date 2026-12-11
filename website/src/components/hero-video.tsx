@@ -2,97 +2,148 @@
 
 import { useEffect } from "react";
 
-/** Prepares the local hero film and starts it after the poster has been visible briefly. */
+/**
+ * Shows the hero poster first, then loads and plays the local video.
+ * Playback waits until the browser has enough data.
+ */
 export function HeroVideo() {
   useEffect(() => {
     const video = document.querySelector<HTMLVideoElement>("[data-hero-video]");
     if (!video) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let playbackTimer: number | undefined;
-    let disposed = false;
-    let playbackAttempted = false;
-    let playbackSequence = 0;
 
-    const clearPlaybackTimer = () => {
-      if (playbackTimer !== undefined) {
-        window.clearTimeout(playbackTimer);
-        playbackTimer = undefined;
+    let loadTimer: number | undefined;
+    let disposed = false;
+    let loadingStarted = false;
+    let playbackStarted = false;
+    let playbackInProgress = false;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.loop = true;
+
+    const clearLoadTimer = () => {
+      if (loadTimer !== undefined) {
+        window.clearTimeout(loadTimer);
+        loadTimer = undefined;
       }
     };
 
     const showPoster = () => {
       video.pause();
-      video.removeAttribute("src");
-      video.load();
       delete video.dataset.playing;
     };
 
-    const handlePlaying = () => {
-      if (!disposed && !motion.matches) video.dataset.playing = "true";
-    };
-
-    const handleFailure = () => {
-      if (!disposed) {
-        showPoster();
-        playbackAttempted = true;
+    const attemptPlayback = async () => {
+      if (
+        disposed ||
+        motion.matches ||
+        !loadingStarted ||
+        playbackStarted ||
+        playbackInProgress ||
+        video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA
+      ) {
+        return;
       }
-    };
 
-    const startPlayback = async () => {
-      playbackTimer = undefined;
-      if (disposed || motion.matches || playbackAttempted) return;
+      playbackInProgress = true;
 
-      playbackAttempted = true;
-      const currentSequence = ++playbackSequence;
       try {
         await video.play();
-        if (currentSequence === playbackSequence && !disposed && !motion.matches && !video.paused) {
+
+        if (!disposed && !motion.matches && !video.paused) {
+          playbackStarted = true;
           video.dataset.playing = "true";
         }
       } catch {
-        if (currentSequence === playbackSequence && !disposed) {
-          showPoster();
-          playbackAttempted = true;
-        }
+        // Keep the poster visible. Retry when the browser becomes
+        // active again or the visitor interacts with the page.
+      } finally {
+        playbackInProgress = false;
       }
     };
 
-    const preparePlayback = () => {
-      if (disposed || motion.matches) return;
-      if (!video.hasAttribute("src")) {
-        video.src = "/videos/home-hero.mp4";
-        video.load();
+    const startLoading = () => {
+      if (disposed || motion.matches || loadingStarted) return;
+
+      loadingStarted = true;
+      video.preload = "auto";
+      video.src = "/videos/home-hero.mp4";
+      video.load();
+    };
+
+    const scheduleLoading = () => {
+      if (disposed || motion.matches || loadingStarted || loadTimer !== undefined) {
+        return;
       }
-      if (!playbackAttempted && playbackTimer === undefined) {
-        playbackTimer = window.setTimeout(() => void startPlayback(), 2000);
+
+      loadTimer = window.setTimeout(() => {
+        loadTimer = undefined;
+        startLoading();
+      }, 2000);
+    };
+
+    const handleCanPlay = () => {
+      void attemptPlayback();
+    };
+
+    const handlePlaying = () => {
+      if (!disposed && !motion.matches) {
+        playbackStarted = true;
+        video.dataset.playing = "true";
       }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        void attemptPlayback();
+      }
+    };
+
+    const handleUserInteraction = () => {
+      void attemptPlayback();
     };
 
     const handleMotionChange = () => {
-      clearPlaybackTimer();
+      clearLoadTimer();
+
       if (motion.matches) {
-        playbackSequence += 1;
         showPoster();
-        playbackAttempted = false;
-      } else {
-        preparePlayback();
+      } else if (!playbackStarted) {
+        scheduleLoading();
       }
     };
 
+    video.addEventListener("canplay", handleCanPlay);
     video.addEventListener("playing", handlePlaying);
-    video.addEventListener("error", handleFailure);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pageshow", handleVisibilityChange);
+    window.addEventListener("online", handleCanPlay);
+    window.addEventListener("pointerdown", handleUserInteraction);
+    window.addEventListener("keydown", handleUserInteraction);
     motion.addEventListener("change", handleMotionChange);
-    preparePlayback();
+
+    if (!motion.matches) {
+      scheduleLoading();
+    }
 
     return () => {
       disposed = true;
-      playbackSequence += 1;
-      clearPlaybackTimer();
-      motion.removeEventListener("change", handleMotionChange);
+      clearLoadTimer();
+
+      video.removeEventListener("canplay", handleCanPlay);
       video.removeEventListener("playing", handlePlaying);
-      video.removeEventListener("error", handleFailure);
-      showPoster();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("pageshow", handleVisibilityChange);
+      window.removeEventListener("online", handleCanPlay);
+      window.removeEventListener("pointerdown", handleUserInteraction);
+      window.removeEventListener("keydown", handleUserInteraction);
+      motion.removeEventListener("change", handleMotionChange);
+
+      video.pause();
+      delete video.dataset.playing;
     };
   }, []);
 

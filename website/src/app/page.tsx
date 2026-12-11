@@ -68,7 +68,7 @@ export default function Home() {
       <section className="section founder-intro" aria-labelledby="founder-intro-title">
         <div className="container founder-intro-layout">
           <div className="founder-intro-image"><OptimizedImage src="/brand/PMAT-CEO.jpeg" alt="Peter Majesty Azimelu, founder of PM AZIMELU TECHNOLOGIES" width={640} height={800} sizes="(max-width: 760px) 100vw, 420px" className="founder-image" /></div>
-          <div><p className="eyebrow"><span className="eyebrow-line" /> Founder</p><h2 id="founder-intro-title">Technology decisions with a security perspective.</h2><p>Founded by Peter Majesty Azimelu, PMAT brings development and cybersecurity experience together to help organisations make considered decisions about the systems they build and rely on.</p><Link className="text-link" href="/about">Meet Peter <span aria-hidden="true">↗</span></Link></div>
+          <div><p className="eyebrow"><span className="eyebrow-line" /> Founder</p><h2 id="founder-intro-title">Technology decisions with a security perspective.</h2><p>Founded by Peter Majesty Azimelu, PMAT brings development and cybersecurity experience together to help organisations make considered decisions about the systems they build and rely on.</p><Link className="text-link" href="/about#founder">Meet Peter <span aria-hidden="true">↗</span></Link></div>
         </div>
       </section>
 

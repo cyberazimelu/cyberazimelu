@@ -59,7 +59,7 @@ export default function AboutPage() {
 
       <WorkingApproach />
 
-      <section className="section founder-section" aria-labelledby="founder-heading">
+      <section id="founder" className="section founder-section" aria-labelledby="founder-heading">
         <div className="container founder-layout">
           <div className="founder-portrait">
             <OptimizedImage src="/brand/PMAT-CEO.jpeg" alt="Peter Majesty Azimelu, founder of PM AZIMELU TECHNOLOGIES" width={640} height={800} sizes="(max-width: 760px) 100vw, 420px" className="founder-image" />
